@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tank Battle Royale</title>
+  </head>
+  <body>
+    <main id="app" class="app">
+      <header class="header">
+        <h1 class="title">TANK <span>BATTLE</span> ROYALE</h1>
+        <p class="description">
+          Perang Tank Otomatis by Raffiakbrn
+        </p>
+      </header>
+
+      <div id="lobby-root" class="lobby"></div>
+
+      <section id="game-root" class="game" hidden>
+        <div class="game__bar">
+          <button id="btn-back-lobby" class="btn btn--ghost" type="button">
+            ← Kembali ke Lobby
+          </button>
+          <span id="game-info" class="game__info"></span>
+        </div>
+        <div id="hud-root" class="hud"></div>
+        <div id="arena-wrap" class="arena-wrap">
+          <canvas id="game-canvas" class="arena-canvas"
+                  aria-label="Arena pertandingan Tank Battle Royale"></canvas>
+          <div id="killfeed-root" class="killfeed" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <footer class="status-box">
+        <span class="status-dot"></span>
+        <span id="status" class="status">Menunggu inisialisasi...</span>
+      </footer>
+    </main>
+
+    <div id="result-root" class="result" hidden></div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

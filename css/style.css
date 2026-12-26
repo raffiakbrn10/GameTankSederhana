@@ -1,0 +1,842 @@
+:root {
+  --bg: #0d0f12;
+  --surface: #171a20;
+  --surface-2: #1e222a;
+  --border: #262b33;
+  --text: #e8eaed;
+  --muted: #8b929c;
+  --accent: #ff7a1a;
+  --accent-soft: rgba(255, 122, 26, 0.12);
+  --danger: #ff4d4d;
+  --success: #3ddc84;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Header */
+.header {
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  letter-spacing: 0.08em;
+  font-weight: 800;
+}
+
+.title span {
+  color: var(--accent);
+}
+
+.description {
+  max-width: 36rem;
+  margin: 0.75rem auto 0;
+  color: var(--muted);
+}
+
+/* Layout Lobby */
+.lobby {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lobby__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  padding: 1.1rem;
+}
+
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.panel__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.panel__header .panel__title {
+  margin-bottom: 0;
+}
+
+/* Kartu kelas */
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.class-card {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.class-card__input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.class-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.9rem;
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+}
+
+.class-card:hover .class-card__body {
+  border-color: #3a414c;
+  transform: translateY(-2px);
+}
+
+.class-card__input:checked + .class-card__body {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.class-card__input:focus-visible + .class-card__body {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.class-card__name {
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.class-card__desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.class-card__stats {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.class-card__stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.class-card__stats dt {
+  color: var(--muted);
+}
+
+.class-card__stats dd {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Form */
+.field-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.field-input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  font-size: 1rem;
+}
+
+.field-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.field-error {
+  min-height: 1.1rem;
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--danger);
+}
+
+.field-error:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.form__actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.form__subtitle {
+  margin: 1.1rem 0 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.form__actions .btn--primary {
+  min-width: 12rem;
+}
+
+/* Tombol */
+.btn {
+  padding: 0.65rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--surface-2);
+  transition: transform 0.1s, background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #1a0d00;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: #ff8f3d;
+}
+
+.btn--ghost {
+  border-color: var(--border);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.btn--danger {
+  border-color: rgba(255, 77, 77, 0.4);
+  color: var(--danger);
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: rgba(255, 77, 77, 0.12);
+}
+
+.btn--small {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.btn--large {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+/* Daftar peserta */
+.counter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+}
+
+.roster {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.roster__item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+}
+
+.roster__item--editing {
+  border-color: var(--accent);
+}
+
+.roster__number {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--bg);
+  border-radius: 50%;
+}
+
+.roster__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+}
+
+.roster__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid rgba(255, 122, 26, 0.4);
+  border-radius: 999px;
+  padding: 0.05rem 0.55rem;
+}
+
+.roster__actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+/* Area mulai */
+.start-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.start-hint {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.notice {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.55rem;
+  font-size: 0.9rem;
+  border: 1px solid;
+}
+
+.notice--success {
+  color: var(--success);
+  border-color: rgba(61, 220, 132, 0.4);
+  background: rgba(61, 220, 132, 0.08);
+}
+
+.notice--error {
+  color: var(--danger);
+  border-color: rgba(255, 77, 77, 0.4);
+  background: rgba(255, 77, 77, 0.08);
+}
+
+/* Indikator status Phase 1 */
+.status-box {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.status-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.status {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.status.status--ok {
+  color: var(--accent);
+}
+
+.status-box:has(.status--ok) .status-dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* Responsif */
+@media (max-width: 720px) {
+  .lobby__columns {
+    grid-template-columns: 1fr;
+  }
+
+  .class-grid {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+/* ============================================================
+   PHASE 3: tampilan arena
+   ============================================================ */
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.game__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.game__info {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.arena-wrap {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+}
+
+.arena-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+/* ============================================================
+   PHASE 9: HUD, Kill Feed, Result Screen, Podium
+   ============================================================ */
+.arena-wrap {
+  position: relative;
+}
+
+/* HUD */
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hud__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.4rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  min-width: 5.5rem;
+}
+
+.hud__item--wide {
+  flex: 1;
+  min-width: 11rem;
+}
+
+.hud__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.hud__value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud__value--small {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.hud__speeds {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.15rem;
+}
+
+.hud__speed {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.hud__speed[aria-pressed="true"] {
+  color: #1a0d00;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.hud--danger .hud__item--wide {
+  border-color: var(--danger);
+}
+
+.hud--danger .hud__item--wide .hud__label,
+.hud--danger .hud__item--wide .hud__value {
+  color: var(--danger);
+}
+
+/* Kill Feed */
+.killfeed {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  max-width: 60%;
+  pointer-events: none;
+}
+
+.killfeed__item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.8rem;
+  background: rgba(0, 0, 0, 0.62);
+  border-left: 3px solid var(--accent);
+  border-radius: 0.3rem;
+  transition: opacity 0.5s;
+}
+
+.killfeed__item--fading {
+  opacity: 0;
+}
+
+.killfeed__time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.killfeed__killer {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.killfeed__victim {
+  font-weight: 700;
+}
+
+.killfeed__verb {
+  color: var(--muted);
+}
+
+.killfeed__zone {
+  font-weight: 700;
+  color: var(--danger);
+}
+
+/* Result Screen */
+.result {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgba(5, 6, 8, 0.82);
+}
+
+.result__card {
+  width: 100%;
+  max-width: 36rem;
+  margin: auto;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.result__title {
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.result__title--draw {
+  color: var(--muted);
+}
+
+.result__subtitle {
+  margin: 0.4rem 0 1rem;
+  color: var(--muted);
+}
+
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.podium__col {
+  flex: 1;
+  max-width: 9.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.podium__names {
+  padding-bottom: 0.4rem;
+}
+
+.podium__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.podium__class {
+  margin-bottom: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.podium__block {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #1a0d00;
+  background: #8b929c;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.podium__col--1 .podium__block {
+  height: 5.5rem;
+  background: var(--accent);
+}
+
+.podium__col--2 .podium__block {
+  height: 4rem;
+}
+
+.podium__col--3 .podium__block {
+  height: 3rem;
+  background: #a9753f;
+}
+
+.result__summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.result__stat {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  background: var(--surface-2);
+  border-radius: 0.6rem;
+}
+
+.result__stat-value {
+  font-size: 1.3rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.result__stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.result__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+  text-align: left;
+}
+
+.result__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+}
+
+.result__row--winner {
+  border-color: var(--accent);
+}
+
+.result__rank {
+  flex: none;
+  width: 2rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.result__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.5rem;
+}
+
+.result__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.result__status {
+  flex-basis: 100%;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.result__kills {
+  flex: none;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.result__actions .btn {
+  min-width: 10rem;
+}
+
+@media (max-width: 720px) {
+  .killfeed {
+    max-width: 75%;
+  }
+
+  .killfeed__item {
+    font-size: 0.7rem;
+  }
+
+  .hud__item {
+    min-width: 4.5rem;
+  }
+}
+
+/* ============================================================
+   PHASE 12.4: label AI Personality (Result Screen)
+   ============================================================ */
+.personality {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
